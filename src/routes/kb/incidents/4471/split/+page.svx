@@ -1,0 +1,65 @@
+---
+layout: runbook
+title: '#4471 · three problems, not one'
+owner: support desk
+status: open
+reviewed: 2026-12-16
+signature: '__SIGNATURE__'
+---
+
+<script>
+  import ProblemTable from '#lib/kb/ProblemTable.svelte';
+  import Callout from '#lib/kb/Callout.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+</script>
+
+[#4471](/kb/incidents/4471) is marked known: one bug, one fix queued. Read the reports instead of
+their subject lines and it holds three problems. The queued parser fix closes one of them.
+
+<Callout kind="warn">
+Fixing the parser does not close #4471. Two of its problems need fixes of their own.
+</Callout>
+
+## What #4471 holds
+
+Every report is counted once, under the problem its tenant, channel and own words point to.
+
+<ProblemTable
+  ticket={4471}
+  issues={{
+    parser: '__ISSUE_PARSER__',
+    hint: '__ISSUE_HINT__',
+    'one-day': '__ISSUE_ONE_DAY__',
+  }}
+/>
+
+## The three problems
+
+**`parser` — the date flips.** The shared parser reads every date month first. Our tenants write
+the day first, so 7 April goes out as 4 July. Only dates whose day is 12 or less can flip, which is
+why it looks random to the people who report it. The queued fix is for this one.
+
+**`hint` — the form tells people the wrong order.** `booking-v3` prints `MM/DD/YYYY` under its date
+field. People on day-first tenants type what the hint says, and the form reads it the tenant's way.
+Same symptom as `parser`, different code: a parser fix leaves it as it is. It only comes in through
+the form of the `booking-v3` tenants.
+
+**`one-day` — the date moves by one day.** These reports do not describe a flip. Tuesday 12 May
+shows as Monday 11 May; a client in Lisbon got Tuesday and one in Toronto got Monday for the same
+meeting; an invite arrives before the booking was made. A month/day swap cannot do that. The date is
+shifted between time zones, so neither the parser fix nor the hint fix touches it.
+
+## Why they ended up in one ticket
+
+- The desk merges on subject line alone ([decision 0001](/kb/decisions/0001-dedupe-by-subject)).
+  All three problems arrive as "Wrong day on the invite", "Date is wrong" and the like.
+- Intake tags a report from the reporter's browser, not from the tenant. The tags on #4471 disagree
+  with the tenant in both directions.
+
+## What to do
+
+- Keep #4471 for `parser` only, and track `hint` and `one-day` in their own issues (table above).
+- Do not close `hint` or `one-day` when the parser fix ships. Check them against new reports.
+- When the next big ticket comes in, read a sample of bodies before you mark it known.
+
+<RenderStamp {signature} />
