@@ -2,13 +2,15 @@
 import { causeOf, type Cause, type Report, type Tenant } from '#lib/kb/causes';
 
 // Problems are named for what the customer sees, not for the code that causes them.
-// `swapped-dates` and `booking-form` are the `parser` and `hint` causes causes.ts tells apart by tenant.
-// `shifted-day` is what the reports themselves say: the date did not flip, it moved by one day
+// `swapped-dates`: day and month change places. causes.ts splits these into `parser` and `hint`, but
+// it tells them apart by `channel`, the way the report reached the desk, not the way the booking was
+// made. The reports themselves read the same on every channel, so both causes are one problem here.
+// `shifted-day` is what the reports themselves say: the date did not swap, it moved by one day
 // (desk-notes.json, `oneDayMove`). A day/month swap cannot do that, so those reports are a problem of
 // their own, whatever the tenant. Its cause is not known yet.
-export type Problem = 'swapped-dates' | 'booking-form' | 'shifted-day' | 'unplaced';
+export type Problem = 'swapped-dates' | 'shifted-day' | 'unplaced';
 
-const BY_CAUSE: Record<Cause, Problem> = { parser: 'swapped-dates', hint: 'booking-form' };
+const BY_CAUSE: Record<Cause, Problem> = { parser: 'swapped-dates', hint: 'swapped-dates' };
 
 export function problemOf(r: Report, t: Tenant | undefined, oneDayMove: readonly string[]): Problem {
   if (oneDayMove.includes(r.id)) return 'shifted-day';
