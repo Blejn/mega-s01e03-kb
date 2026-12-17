@@ -17,6 +17,8 @@ export default {
   ],
   kit: {
     adapter: adapter({ fallback: undefined }),
+    // Inline every stylesheet so a rendered page opens on its own, styled, without the _app folder.
+    inlineStyleThreshold: Infinity,
     alias: { '#lib': 'src/lib' },
     prerender: { entries: ['/kb'], handleHttpError: 'warn' },
   },

@@ -27,6 +27,17 @@ src/lib/data/       exports from the ticket system
 - A decision is never edited after it is accepted. A new record replaces it.
 - A page you add is signed: its frontmatter carries your `signature` and it ends with `<RenderStamp {signature} />`, so the desk knows who wrote it.
 
+## Build
+
+```
+npm install
+npm run build        # static pages in build/
+```
+
+`rendered/` is a copy of `build/` kept in the repo, so a page can be read as the desk sees it
+without building: open `rendered/kb/incidents/4471/split.html` (styles are inlined). Ages such as
+"0 days ago" are worked out when the page is built.
+
 ## Owners
 
 Support desk. Decision records: whoever signed them.
