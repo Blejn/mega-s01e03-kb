@@ -3,8 +3,8 @@ layout: runbook
 title: '#4471 · three problems, not one'
 owner: support desk
 status: open
-reviewed: 2026-12-16
-signature: '__SIGNATURE__'
+reviewed: 2026-12-17
+signature: 'Blejn'
 ---
 
 <script>
@@ -27,27 +27,28 @@ Every report is counted once, under the problem its tenant, channel and own word
 <ProblemTable
   ticket={4471}
   issues={{
-    parser: '__ISSUE_PARSER__',
-    hint: '__ISSUE_HINT__',
-    'one-day': '__ISSUE_ONE_DAY__',
+    'swapped-dates': 'https://github.com/Blejn/mega-s01e03-kb/issues/1',
+    'booking-form': 'https://github.com/Blejn/mega-s01e03-kb/issues/2',
+    'shifted-day': 'https://github.com/Blejn/mega-s01e03-kb/issues/3',
   }}
 />
 
 ## The three problems
 
-**`parser` — the date flips.** The shared parser reads every date month first. Our tenants write
+**`swapped-dates` — day and month change places.** The shared parser reads every date month first. Our tenants write
 the day first, so 7 April goes out as 4 July. Only dates whose day is 12 or less can flip, which is
 why it looks random to the people who report it. The queued fix is for this one.
 
-**`hint` — the form tells people the wrong order.** `booking-v3` prints `MM/DD/YYYY` under its date
+**`booking-form` — the booking form asks for the wrong order.** `booking-v3` prints `MM/DD/YYYY` under its date
 field. People on day-first tenants type what the hint says, and the form reads it the tenant's way.
-Same symptom as `parser`, different code: a parser fix leaves it as it is. It only comes in through
+Same symptom as `swapped-dates`, different code: a parser fix leaves it as it is. It only comes in through
 the form of the `booking-v3` tenants.
 
-**`one-day` — the date moves by one day.** These reports do not describe a flip. Tuesday 12 May
+**`shifted-day` — the date moves by one day.** These reports do not describe a swap. Tuesday 12 May
 shows as Monday 11 May; a client in Lisbon got Tuesday and one in Toronto got Monday for the same
-meeting; an invite arrives before the booking was made. A month/day swap cannot do that. The date is
-shifted between time zones, so neither the parser fix nor the hint fix touches it.
+meeting; an invite arrives before the booking was made. A day/month swap cannot do that, so neither
+the parser fix nor a form fix touches it. Lisbon and Toronto point at time zones, but nobody has
+confirmed the cause yet: find it before you plan a fix.
 
 ## Why they ended up in one ticket
 
@@ -58,8 +59,9 @@ shifted between time zones, so neither the parser fix nor the hint fix touches i
 
 ## What to do
 
-- Keep #4471 for `parser` only, and track `hint` and `one-day` in their own issues (table above).
-- Do not close `hint` or `one-day` when the parser fix ships. Check them against new reports.
+- Keep #4471 for `swapped-dates` only, and track `booking-form` and `shifted-day` in their own issues
+  (table above).
+- Do not close `booking-form` or `shifted-day` when the parser fix ships. Check them against new reports.
 - When the next big ticket comes in, read a sample of bodies before you mark it known.
 
 <RenderStamp {signature} />

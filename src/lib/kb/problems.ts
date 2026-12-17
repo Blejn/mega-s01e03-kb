@@ -1,14 +1,19 @@
 // What a merged ticket turns out to hold, problem by problem. Pages explain it; this file is what runs.
-import { causeOf, type Report, type Tenant } from '#lib/kb/causes';
+import { causeOf, type Cause, type Report, type Tenant } from '#lib/kb/causes';
 
-// `parser` and `hint` are the causes causes.ts tells apart by tenant. `one-day` is what the reports
-// themselves say: the date did not flip, it moved by one day (desk-notes.json, `oneDayMove`).
-// A month/day flip cannot do that, so those reports are a problem of their own, whatever the tenant.
-export type Problem = 'parser' | 'hint' | 'one-day' | 'unplaced';
+// Problems are named for what the customer sees, not for the code that causes them.
+// `swapped-dates` and `booking-form` are the `parser` and `hint` causes causes.ts tells apart by tenant.
+// `shifted-day` is what the reports themselves say: the date did not flip, it moved by one day
+// (desk-notes.json, `oneDayMove`). A day/month swap cannot do that, so those reports are a problem of
+// their own, whatever the tenant. Its cause is not known yet.
+export type Problem = 'swapped-dates' | 'booking-form' | 'shifted-day' | 'unplaced';
+
+const BY_CAUSE: Record<Cause, Problem> = { parser: 'swapped-dates', hint: 'booking-form' };
 
 export function problemOf(r: Report, t: Tenant | undefined, oneDayMove: readonly string[]): Problem {
-  if (oneDayMove.includes(r.id)) return 'one-day';
-  return causeOf(r, t) ?? 'unplaced';
+  if (oneDayMove.includes(r.id)) return 'shifted-day';
+  const cause = causeOf(r, t);
+  return cause ? BY_CAUSE[cause] : 'unplaced';
 }
 
 export type ProblemGroup = {
