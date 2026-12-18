@@ -22,7 +22,8 @@ Fixing the parser does not close #4471. One of its problems needs a fix of its o
 
 ## What #4471 holds
 
-Every report is counted once, under the problem its own words point to.
+Counted the desk's way: every report where it is filed, and the reports that read as a one-day
+move once more, under `shifted-day`.
 
 <ProblemTable
   ticket={4471}
