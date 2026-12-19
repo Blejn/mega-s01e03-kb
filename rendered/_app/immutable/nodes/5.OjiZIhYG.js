@@ -1,1 +1,0 @@
-export{n as component}from"../chunks/g2bK8p8f.js";

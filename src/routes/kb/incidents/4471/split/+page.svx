@@ -3,12 +3,12 @@ layout: runbook
 title: '#4471 · two problems, not one'
 owner: support desk
 status: open
-reviewed: 2026-12-17
+reviewed: 2026-12-19
 signature: 'Blejn'
 ---
 
 <script>
-  import ProblemTable from '#lib/kb/ProblemTable.svelte';
+  import CauseTable from '#lib/kb/CauseTable.svelte';
   import Callout from '#lib/kb/Callout.svelte';
   import RenderStamp from '#lib/kb/RenderStamp.svelte';
 </script>
@@ -22,46 +22,47 @@ Fixing the parser does not close #4471. One of its problems needs a fix of its o
 
 ## What #4471 holds
 
-Counted the desk's way: every report where it is filed, and the reports that read as a one-day
-move once more, under `shifted-day`.
+The desk's own count, by cause:
 
-<ProblemTable
-  ticket={4471}
-  issues={{
-    'swapped-dates': 'https://github.com/Blejn/mega-s01e03-kb/issues/1',
-    'shifted-day': 'https://github.com/Blejn/mega-s01e03-kb/issues/3',
-  }}
-/>
+<CauseTable ticket={4471} />
+
+Each row is a problem of its own, and each now has its own issue:
+
+| problem | row above | issue |
+|---|---|---|
+| `swapped-dates` | `parser` | [#1](https://github.com/Blejn/mega-s01e03-kb/issues/1) |
+| `booking-form` | `hint` | [#2](https://github.com/Blejn/mega-s01e03-kb/issues/2) |
 
 ## The two problems
 
-**`swapped-dates` — day and month change places.** The shared parser reads every date month first.
-Our tenants write the day first, so 7 April goes out as 4 July. Only dates whose day is 12 or less can
+To the customer both look the same: day and month change places. The cause is different.
+
+**`swapped-dates` — we read the date wrong.** The shared parser reads every date month first. Our
+tenants write the day first, so 7 April goes out as 4 July. Only dates whose day is 12 or less can
 swap, which is why it looks random to the people who report it. The queued fix is for this one.
 
-[What was merged](/kb/incidents/4471) shows these reports as two causes, `parser` and `hint`. That
-split comes from `channel`: the way a report reached the desk (app, email or the support form), not
-the way the booking was made. The reports that came in through the form of the `booking-v3` tenants
-say the same things as every other report, and none of them mentions the booking form. Until a
-report shows a booking made through that form, they are one problem.
+**`booking-form` — we ask for the date wrong.** The `booking-v3` form prints `MM/DD/YYYY` under its
+date field. People type what it says, month first, and the form reads it the tenant's way, day first.
+The parser fix does not touch it: the form needs a fix of its own.
 
-**`shifted-day` — the date moves by one day.** These reports do not describe a swap. Tuesday 12 May
-shows as Monday 11 May; a client in Lisbon got Tuesday and one in Toronto got Monday for the same
-meeting; an invite arrives before the booking was made. A day/month swap cannot do that, so the
-parser fix does not touch it. Lisbon and Toronto point at time zones, but nobody has
-confirmed the cause yet: find it before you plan a fix.
+## Check before you close `swapped-dates`
+
+The note under the table counts reports that read as a one-day move: Tuesday 12 May shows as Monday
+11 May; a client in Lisbon got Tuesday and one in Toronto got Monday for the same meeting. The desk
+files them under `parser` by tenant, so `swapped-dates` counts them. A day/month swap does not
+explain them, and nobody has confirmed their cause. Check them against the parser fix.
 
 ## Why they ended up in one ticket
 
 - The desk merges on subject line alone ([decision 0001](/kb/decisions/0001-dedupe-by-subject)).
   Both problems arrive as "Wrong day on the invite", "Date is wrong" and the like.
-- Intake tags a report from the reporter's browser: every report tagged `hint` came from an `en-US`
-  browser. A tag is a guess about the reporter, not a reading of the report.
+- Intake tags a report from the reporter's browser. The tag is a guess: "tagged as" in the table
+  disagrees with the cause in both rows. The cause comes from the tenant and the form they run.
 
 ## What to do
 
-- Keep #4471 for `swapped-dates` only, and track `shifted-day` in its own issue (table above).
-- Do not close `shifted-day` when the parser fix ships. Check it against new reports.
+- Keep #4471 for `swapped-dates` only, and track `booking-form` in its own issue.
+- Do not close `booking-form` when the parser fix ships.
 - When the next big ticket comes in, read a sample of bodies before you mark it known.
 
 <RenderStamp {signature} />
