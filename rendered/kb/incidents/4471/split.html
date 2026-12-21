@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link href="../../../_app/immutable/entry/start.DvE3PAzM.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/CIW1hZXz.js" rel="modulepreload">
+    <link href="../../../_app/immutable/entry/start.DoWO71Tm.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/QDhmVTzB.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/GqnZct48.js" rel="modulepreload">
-		<link href="../../../_app/immutable/entry/app.a7BqrIsh.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.BZ0MyzdS.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/7OAmTW6B.js" rel="modulepreload">
 		<link href="../../../_app/immutable/nodes/0.Bp1w4S1G.js" rel="modulepreload">
-		<link href="../../../_app/immutable/nodes/5.B641d9_C.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/DD7Da9Xy.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/5._JudnOwP.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/MvoPdX6L.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/B7leimfD.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/CpNFpR26.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/BG7PLdEi.js" rel="modulepreload">
@@ -29,7 +29,7 @@ aside.svelte-17bri61{border-left:4px solid var(--accent);background:var(--note-b
 		<link href="../../../_app/immutable/assets/_page.WePi3wDe.css" rel="stylesheet" disabled media="(max-width: 0)">
   </head>
   <body>
-    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><div class="kb svelte-e2jw2j"><header><a class="crumb svelte-e2jw2j" href="/kb">support desk · kb</a> <h1 class="svelte-e2jw2j">#4471 · two problems, not one</h1> <p class="meta svelte-e2jw2j"><span>owner <b>support desk</b></span> <span class="status closed svelte-e2jw2j">closed</span> <span class="svelte-e2jw2j">reviewed 2026-12-19 · 0 days ago</span></p></header> <!--[-1--><!--]--> <main><p><a href="/kb/incidents/4471">#4471</a> was marked known: one bug, one fix queued. It held two problems, and they
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><div class="kb svelte-e2jw2j"><header><a class="crumb svelte-e2jw2j" href="/kb">support desk · kb</a> <h1 class="svelte-e2jw2j">#4471 · two problems, not one</h1> <p class="meta svelte-e2jw2j"><span>owner <b>support desk</b></span> <span class="status closed svelte-e2jw2j">closed</span> <span class="svelte-e2jw2j">reviewed 2026-12-19 · 2 days ago</span></p></header> <!--[-1--><!--]--> <main><p><a href="/kb/incidents/4471">#4471</a> was marked known: one bug, one fix queued. It held two problems, and they
 ended in two different ways. Engineering closed #4471 on 5 October.</p> <aside class="warn svelte-17bri61"><!---->Only <code>swapped-dates</code> was fixed. <code>booking-form</code> was not: its form was retired instead.<!----></aside><!----> <h2>What #4471 holds</h2> <p>The desk’s own count, by cause:</p> <p class="sum svelte-12oyimm"><strong>412</strong> reports merged into #4471 · <strong>2</strong> causes</p> <table><thead><tr><th>cause</th><th>reports</th><th>tagged as</th><th>tenants</th><th>seen</th><th></th></tr></thead><tbody><!--[--><tr class="svelte-12oyimm"><td class="svelte-12oyimm"><code>parser</code></td><td class="svelte-12oyimm">379</td><td class="tags svelte-12oyimm">parser ×356 · hint ×23</td><td class="svelte-12oyimm">11</td><td class="svelte-12oyimm">2026-04-01 → 2026-10-04</td><td class="svelte-12oyimm">#4471</td></tr><tr class="svelte-12oyimm wrong"><td class="svelte-12oyimm"><code>hint</code></td><td class="svelte-12oyimm">33</td><td class="tags svelte-12oyimm">hint ×18 · parser ×15</td><td class="svelte-12oyimm">3</td><td class="svelte-12oyimm">2026-04-17 → 2026-09-22</td><td class="svelte-12oyimm">not this ticket — no ticket of its own</td></tr><!--]--></tbody></table> <!--[--><!--[0--><p class="note svelte-12oyimm">5 reports read as a one-day move; filed under <code>parser</code> by tenant.</p><!--]--><!--[-1--><!--]--><!--]--><!----> <p>Each row is a problem of its own, with its own issue and its own ending:</p> <table><thead><tr><th>problem</th><th>row above</th><th>how it ended</th><th>issue</th></tr></thead><tbody><tr><td><code>swapped-dates</code></td><td><code>parser</code></td><td>fixed: <code>fix(dates): parse dd/mm for eu locales</code></td><td><a href="https://github.com/Blejn/mega-s01e03-kb/issues/1" rel="nofollow">#1</a></td></tr><tr><td><code>booking-form</code></td><td><code>hint</code></td><td>won’t fix: <code>booking-v3</code> form retired</td><td><a href="https://github.com/Blejn/mega-s01e03-kb/issues/2" rel="nofollow">#2</a></td></tr></tbody></table> <h2>The two problems</h2> <p>To the customer both look the same: day and month change places. The cause is different.</p> <p><strong><code>swapped-dates</code> — we read the date wrong.</strong> The shared parser read every date month first. Our
 tenants write the day first, so 7 April went out as 4 July. Only dates whose day is 12 or less can
 swap, which is why it looked random to the people who reported it. The parser now reads day first for
@@ -41,19 +41,19 @@ files them under <code>parser</code> by tenant, so <code>swapped-dates</code> co
 explain them, and the engineering update does not mention them. If a new report reads as a one-day
 move, open a new ticket: do not file it as this known bug.</p> <h2>Why they ended up in one ticket</h2> <ul><li>The desk merges on subject line alone (<a href="/kb/decisions/0001-dedupe-by-subject">decision 0001</a>).
 Both problems arrive as “Wrong day on the invite”, “Date is wrong” and the like.</li> <li>Intake tags a report from the reporter’s browser. The tag is a guess: “tagged as” in the table
-disagrees with the cause in both rows. The cause comes from the tenant and the form they run.</li></ul> <h2>What to do</h2> <ul><li>A new report of a swapped date is not “known” any more. The parser is fixed, so open a new ticket.</li> <li>If a tenant still runs <code>booking-v3</code>, move them off it: the form will not be fixed.</li> <li>When the next big ticket comes in, read a sample of bodies before you mark it known.</li></ul> <!--[0--><p class="stamp svelte-1280m42">desk ref <b class="svelte-1280m42">DR-TYPV-ZANE</b></p><!--]--><!----><!----></main> <footer class="svelte-e2jw2j">Pages are written by people. Tables and charts are built from data at render time.</footer></div><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+disagrees with the cause in both rows. The cause comes from the tenant and the form they run.</li></ul> <h2>What to do</h2> <ul><li>A new report of a swapped date is not “known” any more. The parser is fixed, so open a new ticket.</li> <li>If a tenant still runs <code>booking-v3</code>, move them off it: the form will not be fixed.</li> <li>When the next big ticket comes in, read a sample of bodies before you mark it known.</li></ul> <!--[0--><p class="stamp svelte-1280m42">desk ref <b class="svelte-1280m42">DR-TH5X-4BNT</b></p><!--]--><!----><!----></main> <footer class="svelte-e2jw2j">Pages are written by people. Tables and charts are built from data at render time.</footer></div><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
 			
 			<script>
 				{
-					__sveltekit_vfrwgu = {
+					__sveltekit_cx0o1j = {
 						base: new URL("../../..", location).pathname.slice(0, -1)
 					};
 
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("../../../_app/immutable/entry/start.DvE3PAzM.js"),
-						import("../../../_app/immutable/entry/app.a7BqrIsh.js")
+						import("../../../_app/immutable/entry/start.DoWO71Tm.js"),
+						import("../../../_app/immutable/entry/app.BZ0MyzdS.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element, {
 							node_ids: [0, 5],

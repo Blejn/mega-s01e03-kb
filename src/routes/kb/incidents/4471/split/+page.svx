@@ -4,7 +4,7 @@ title: '#4471 · two problems, not one'
 owner: support desk
 status: closed
 reviewed: 2026-12-19
-signature: 'Blejn'
+signature: 'v1.eyJzdWIiOiIzNzA3IiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTc4NTA0NzYsImV4cCI6MTc5NzkzNjg3Nn0.EB_kFEKmGDzCa5mvI49y5rRFRp4X18txPH5zPKQGiWg'
 ---
 
 <script>
