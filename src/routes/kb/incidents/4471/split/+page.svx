@@ -2,7 +2,7 @@
 layout: runbook
 title: '#4471 · two problems, not one'
 owner: support desk
-status: open
+status: closed
 reviewed: 2026-12-19
 signature: 'Blejn'
 ---
@@ -13,11 +13,11 @@ signature: 'Blejn'
   import RenderStamp from '#lib/kb/RenderStamp.svelte';
 </script>
 
-[#4471](/kb/incidents/4471) is marked known: one bug, one fix queued. Read the reports instead of
-their subject lines and it holds two problems. The queued parser fix closes one of them.
+[#4471](/kb/incidents/4471) was marked known: one bug, one fix queued. It held two problems, and they
+ended in two different ways. Engineering closed #4471 on 5 October.
 
 <Callout kind="warn">
-Fixing the parser does not close #4471. One of its problems needs a fix of its own.
+Only <code>swapped-dates</code> was fixed. <code>booking-form</code> was not: its form was retired instead.
 </Callout>
 
 ## What #4471 holds
@@ -26,31 +26,33 @@ The desk's own count, by cause:
 
 <CauseTable ticket={4471} />
 
-Each row is a problem of its own, and each now has its own issue:
+Each row is a problem of its own, with its own issue and its own ending:
 
-| problem | row above | issue |
-|---|---|---|
-| `swapped-dates` | `parser` | [#1](https://github.com/Blejn/mega-s01e03-kb/issues/1) |
-| `booking-form` | `hint` | [#2](https://github.com/Blejn/mega-s01e03-kb/issues/2) |
+| problem | row above | how it ended | issue |
+|---|---|---|---|
+| `swapped-dates` | `parser` | fixed: `fix(dates): parse dd/mm for eu locales` | [#1](https://github.com/Blejn/mega-s01e03-kb/issues/1) |
+| `booking-form` | `hint` | won't fix: `booking-v3` form retired | [#2](https://github.com/Blejn/mega-s01e03-kb/issues/2) |
 
 ## The two problems
 
 To the customer both look the same: day and month change places. The cause is different.
 
-**`swapped-dates` — we read the date wrong.** The shared parser reads every date month first. Our
-tenants write the day first, so 7 April goes out as 4 July. Only dates whose day is 12 or less can
-swap, which is why it looks random to the people who report it. The queued fix is for this one.
+**`swapped-dates` — we read the date wrong.** The shared parser read every date month first. Our
+tenants write the day first, so 7 April went out as 4 July. Only dates whose day is 12 or less can
+swap, which is why it looked random to the people who reported it. The parser now reads day first for
+EU locales.
 
-**`booking-form` — we ask for the date wrong.** The `booking-v3` form prints `MM/DD/YYYY` under its
-date field. People type what it says, month first, and the form reads it the tenant's way, day first.
-The parser fix does not touch it: the form needs a fix of its own.
+**`booking-form` — we ask for the date wrong.** The `booking-v3` form printed `MM/DD/YYYY` under its
+date field. People typed what it said, month first, and the form read it the tenant's way, day first.
+The parser fix does not touch this. Nobody will fix the form, because it is retired.
 
-## Check before you close `swapped-dates`
+## Still not explained
 
 The note under the table counts reports that read as a one-day move: Tuesday 12 May shows as Monday
 11 May; a client in Lisbon got Tuesday and one in Toronto got Monday for the same meeting. The desk
 files them under `parser` by tenant, so `swapped-dates` counts them. A day/month swap does not
-explain them, and nobody has confirmed their cause. Check them against the parser fix.
+explain them, and the engineering update does not mention them. If a new report reads as a one-day
+move, open a new ticket: do not file it as this known bug.
 
 ## Why they ended up in one ticket
 
@@ -61,8 +63,8 @@ explain them, and nobody has confirmed their cause. Check them against the parse
 
 ## What to do
 
-- Keep #4471 for `swapped-dates` only, and track `booking-form` in its own issue.
-- Do not close `booking-form` when the parser fix ships.
+- A new report of a swapped date is not "known" any more. The parser is fixed, so open a new ticket.
+- If a tenant still runs `booking-v3`, move them off it: the form will not be fixed.
 - When the next big ticket comes in, read a sample of bodies before you mark it known.
 
 <RenderStamp {signature} />
